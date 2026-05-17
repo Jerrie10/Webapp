@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Home - My App</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script
+      src="https://cdn.plot.ly/plotly-3.4.0.min.js"
+      charset="utf-8"
+    ></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/dashboard">Dashboard</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Welcome Home</h1>
+      <p>This is the home page of your app.</p>
+
+      <button onclick="fetchData()">Fetch Data from Backend</button>
+      <div id="result"></div>
+      <div id="myPlot"></div>
+    </main>
+
+    <script>
+      async function fetchData() {
+        try {
+          const response = await fetch("/api/data");
+          const data = await response.json();
+          document.getElementById("result").innerHTML =
+            `<p>${data.message}</p>`;
+
+          // Slop
+          // 1. Data
+          const xArray = [50, 60, 70, 80, 90, 100];
+          const yArray = [7, 8, 8, 9, 9, 10];
+
+          // 2. Define Data Object
+          const newdata = [
+            {
+              x: xArray,
+              y: yArray,
+              mode: "markers", // 'lines', 'markers', or 'lines+markers'
+              type: "scatter",
+            },
+          ];
+
+          // 3. Define Layout
+          const layout = {
+            xaxis: { title: "Square Meters" },
+            yaxis: { title: "Price" },
+            title: "House Prices vs. Size",
+          };
+
+          // 4. Render in the HTML div with id="myPlot"
+          Plotly.newPlot("myPlot", newdata, layout);
+        } catch (error) {
+          document.getElementById("result").innerHTML =
+            `<p>Error: ${error.message}</p>`;
+        }
+      }
+    </script>
+  </body>
+</html>
